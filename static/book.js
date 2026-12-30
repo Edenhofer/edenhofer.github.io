@@ -38,8 +38,28 @@ if (filters) {
       .replace(/[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   }
 
-  function filterRecipes() {
+  function restoreFilters() {
+    const params = new URLSearchParams(location.search);
+    form.elements.query.value = params.get("query") || "";
+    for (const input of form.querySelectorAll("input[type=checkbox]")) {
+      input.checked = input.name === "course"
+        ? params.getAll(input.name).includes(input.value)
+        : params.get(input.name) === input.value;
+    }
+    if (form.querySelector(":checked")) form.querySelector("details").open = true;
+    filterRecipes();
+  }
+
+  function filterRecipes(updateURL = false) {
     const selected = new FormData(form);
+    if (updateURL) {
+      const url = new URL(location.href);
+      for (const key of ["query", "course", "diet", "minutes"]) url.searchParams.delete(key);
+      for (const [key, value] of selected) {
+        if (value.trim()) url.searchParams.append(key, value);
+      }
+      history.replaceState(history.state, "", url);
+    }
     const courses = selected.getAll("course");
     const diet = selected.get("diet");
     const limit = Number(selected.get("minutes"));
@@ -69,18 +89,18 @@ if (filters) {
     }[document.documentElement.lang];
     document.querySelector("#count").textContent = count ? count + " " + (count === 1 ? one : many) : none;
   }
-  form.addEventListener("input", filterRecipes);
-  form.addEventListener("change", ({ target }) => {
+  form.addEventListener("input", ({ target }) => {
     // Courses can be combined. Each time or diet tag replaces the previous one.
     if (target.type === "checkbox" && target.name !== "course" && target.checked) {
       for (const input of form.elements[target.name]) input.checked = input === target;
     }
-    filterRecipes();
+    filterRecipes(true);
   });
-  form.addEventListener("reset", () => requestAnimationFrame(filterRecipes));
-  filterRecipes();
-  window.addEventListener("pageshow", filterRecipes);
-  document.addEventListener("translated", filterRecipes);
+  form.addEventListener("reset", () => requestAnimationFrame(() => filterRecipes(true)));
+  restoreFilters();
+  window.addEventListener("pageshow", restoreFilters);
+  window.addEventListener("popstate", restoreFilters);
+  document.addEventListener("translated", () => filterRecipes());
 }
 
 // Scale quantities, leaving temperatures, descriptions and size hints alone.
