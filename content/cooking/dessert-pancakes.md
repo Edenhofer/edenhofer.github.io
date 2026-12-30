@@ -1,7 +1,7 @@
 ---
 title: "Pancakes"
 date: 2026-01-20
-course: "Breakfast"
+course: "Sweets & Cakes"
 servings: "2 to 3 people"
 prep: "20 minutes"
 minutes: 20

@@ -1,7 +1,7 @@
 ---
 title: "Banana Bread"
 date: 2026-01-20
-course: "Breakfast"
+course: "Sweets & Cakes"
 servings: "1 loaf"
 prep: "20 minutes"
 bake: "60 minutes"
