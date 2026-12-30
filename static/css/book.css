@@ -49,6 +49,8 @@ small, #count, footer { color: #58616d; font-size: .91rem }
 .cook-intro, .picks a { display: flex; gap: 1.5rem; align-items: center }
 .cook-intro h1 { margin: 0 0 .25em }
 .cook-intro div { max-width: 56ch }
+.download { display: block; padding: 0; margin-top: .6rem; font-weight: 500; text-align: left }
+.download:disabled { cursor: progress; opacity: .6 }
 #favorites { margin-block: 2rem }
 .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem }
 .picks a {

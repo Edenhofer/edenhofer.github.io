@@ -1,5 +1,22 @@
 const filters = document.querySelector("#filters");
 if (filters) {
+  const download = document.querySelector(".download");
+  const status = document.querySelector("#pdf-status");
+  download.hidden = false;
+  download.addEventListener("click", async () => {
+    download.disabled = true;
+    status.textContent = "Preparing your cookbook…";
+    try {
+      const { saveCookbook } = await import("/cookbook.js");
+      await saveCookbook();
+      status.textContent = "";
+    } catch (error) {
+      console.error(error);
+      status.textContent = "Couldn’t create the PDF. Please reload and try again.";
+    } finally {
+      download.disabled = false;
+    }
+  });
   filters.hidden = false;
   const form = filters;
   form.addEventListener("submit", event => event.preventDefault());

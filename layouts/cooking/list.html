@@ -3,6 +3,8 @@
   <img class="logo" src="/img/cookbook-siblings.jpg" alt="My sister and me at a restaurant">
   <div><h1>Our cookbook</h1>
     My sister and I started this collection to remember which version of each dish we liked best.
+    <button class="download" type="button" hidden>Download all {{ len .Pages }} recipes (PDF)</button>
+    <small id="pdf-status" role="status"></small>
   </div>
 </div>
 <form id="filters" role="search" hidden>
@@ -47,6 +49,15 @@
      data-search="{{ .Title }} {{ .Params.course }} {{ .Plain }}">
     {{ partial "dish.html" . }}
     <span>{{ .Title }}{{ partial "vera.html" . }}</span>
+    <template data-title="{{ .Title }}">
+      {{ with .Params.servings }}<span>Yield: {{ . }}</span>{{ end }}
+      {{ $params := .Params }}
+      {{ range slice "prep" "cook" "rest" "bake" }}
+        {{ $name := . }}{{ with index $params . }}<span>{{ title $name }}: {{ . }}</span>{{ end }}
+      {{ end }}
+      {{ if .Params.note }}<p>{{ .Description }}</p>{{ end }}
+      {{ .Content }}
+    </template>
     <small>{{ if .Params.note }}Kitchen note{{ else if .Params.minutes }}{{ .Params.minutes }} min{{ else }}Bake {{ index (split .Params.bake " ") 0 }} min{{ end }}</small>
   </a>
   {{ end }}
