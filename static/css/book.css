@@ -96,6 +96,11 @@ button { color: var(--link); border: none; background: white; text-decoration: u
 .group .drawing { width: 4rem }
 .summary { flex-wrap: wrap; padding: 1rem 0; border-block: 1px solid var(--line); margin: 2rem 0; font-size: .97rem }
 .summary strong { display: block }
+header, nav { flex-wrap: wrap }
+#translation { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .92rem }
+#translation select { padding: .25rem; border: none; color: var(--link); cursor: pointer }
+#translation button { background: none; border: none; color: var(--link); cursor: pointer; font: inherit }
+.dish-title h1, .recipe { overflow-wrap: anywhere }
 .recipe { display: grid; gap: 6%; grid-template-columns: 35% 1fr }
 select { padding: .45rem; border: 1px solid #ced4db; border-radius: .4rem; background: white; color: inherit; font: inherit }
 .recipe section:only-child { grid-column: 1 / -1; max-width: 40rem }

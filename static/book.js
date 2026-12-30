@@ -2,18 +2,31 @@ const filters = document.querySelector("#filters");
 if (filters) {
   const download = document.querySelector(".download");
   const status = document.querySelector("#pdf-status");
+  const downloadMessages = {
+    en: { busy: "Preparing your cookbook…", error: "Couldn’t create the PDF. Please reload and try again." },
+    de: { busy: "Kochbuch wird erstellt…", error: "PDF konnte nicht erstellt werden. Bitte lade die Seite neu und versuche es erneut." },
+    es: { busy: "Preparando tu recetario…", error: "No se pudo crear el PDF. Recarga la página e inténtalo de nuevo." },
+    fr: { busy: "Préparation du livre de recettes…", error: "Impossible de créer le PDF. Rechargez la page et réessayez." }
+  };
+  let downloadState;
+  function updateDownloadStatus() {
+    status.textContent = downloadMessages[document.documentElement.lang][downloadState] || "";
+  }
+  document.addEventListener("translated", updateDownloadStatus);
   download.hidden = false;
   download.addEventListener("click", async () => {
     download.disabled = true;
-    status.textContent = "Preparing your cookbook…";
+    downloadState = "busy";
+    updateDownloadStatus();
     try {
       const { saveCookbook } = await import("/cookbook.js");
       await saveCookbook();
-      status.textContent = "";
+      downloadState = null;
     } catch (error) {
       console.error(error);
-      status.textContent = "Couldn’t create the PDF. Please reload and try again.";
+      downloadState = "error";
     } finally {
+      updateDownloadStatus();
       download.disabled = false;
     }
   });
@@ -42,15 +55,19 @@ if (filters) {
         const dietOK = !diet || tags.includes(diet) ||
           (diet === "vegetarian" && tags.includes("vegan"));
         const minutes = Number(link.dataset.minutes);
-        const text = normalize(link.dataset.search + " " + link.dataset.tags);
+        const text = normalize(link.dataset.search + " " + link.dataset.tags + " " + link.textContent);
         link.hidden = !(terms.every(term => text.includes(term)) && courseOK && dietOK && (!limit || (minutes && minutes <= limit)));
         if (!link.hidden) count++;
       }
       group.hidden = before === count;
     }
-    document.querySelector("#count").textContent = count
-      ? count + (count === 1 ? " result" : " results")
-      : "No matches";
+    const [none, one, many] = {
+      en: ["No matches", "result", "results"],
+      de: ["Keine Treffer", "Treffer", "Treffer"],
+      es: ["Sin resultados", "resultado", "resultados"],
+      fr: ["Aucun résultat", "résultat", "résultats"]
+    }[document.documentElement.lang];
+    document.querySelector("#count").textContent = count ? count + " " + (count === 1 ? one : many) : none;
   }
   form.addEventListener("input", filterRecipes);
   form.addEventListener("change", ({ target }) => {
@@ -63,6 +80,7 @@ if (filters) {
   form.addEventListener("reset", () => requestAnimationFrame(filterRecipes));
   filterRecipes();
   window.addEventListener("pageshow", filterRecipes);
+  document.addEventListener("translated", filterRecipes);
 }
 
 // Scale quantities, leaving temperatures, descriptions and size hints alone.
@@ -94,8 +112,12 @@ if (scale) {
   const select = scale.querySelector("select");
   function resizeBatch() {
     document.querySelector("#batch-note").hidden = select.value === "1";
-    amounts.forEach((el, i) => el.textContent = scaled(originals[i], Number(select.value)));
+    amounts.forEach((el, i) => el.firstChild.data = scaled(originals[i], Number(select.value)));
   }
+  resizeBatch();
   select.addEventListener("change", resizeBatch);
-  window.addEventListener("pageshow", resizeBatch);
+  document.addEventListener("restore-batch", resizeBatch);
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted && document.documentElement.lang === "en") resizeBatch();
+  });
 }
