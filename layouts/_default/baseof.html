@@ -1,37 +1,26 @@
-<!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
-{{ partial "head.html" . }}
-{{ partial "nav.html" . }}
-<!-- Page Header -->
-{{ block "header" .}}
-<header class="intro-header" style="background-image: url('{{ .Site.Params.header_image | relURL }}')">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 ">
-                <div class="site-heading">
-                    <h1>{{ .Site.Title}} </h1>
-                    <!--<hr class="small">-->
-		    <span class="subheading">{{ .Site.Params.slogan }}</span>
-                </div>
-            </div>
-        </div>
-    </div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ with .Title }}{{ . }} · {{ end }}Gordian Edenhofer</title>
+  <meta name="description" content="{{ or .Description site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/book.css">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="Gordian's Blog">
+  {{ if eq .Section "cooking" }}<script src="/book.js" defer></script>{{ end }}
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Gordian Edenhofer</a>
+  <nav><a href="/cooking/">Cookbook</a>
+    {{ if where site.RegularPages "Section" "post" }}<a href="/archive/">Writing</a>{{ end }}
+  </nav>
 </header>
-{{ end }}
-
-{{ block "main" . }}
-{{ end }}
-
-{{ partial "footer.html" . }}
-{{ if .Store.Get "hasMermaid" }}
-  <!-- Use the UMD build instead of ESM so Cloudflare won't rewrite it -->
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"
-          data-cfasync="false" defer></script>
-  <script data-cfasync="false" defer>
-    document.addEventListener('DOMContentLoaded', function () {
-      mermaid.initialize({ startOnLoad: true, securityLevel: 'loose' });
-    });
-  </script>
-{{ end }}
+<main>{{ block "main" . }}{{ end }}</main>
+<footer><a href="/">Gordian Edenhofer</a><a href="/index.xml">RSS</a></footer>
 </body>
 </html>

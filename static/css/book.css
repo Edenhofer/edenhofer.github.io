@@ -1,0 +1,137 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --paper: white;
+  --ink: #20252b;
+  --line: #e4e7eb;
+  --blue: #1e90ff;
+  --link: #076abb;
+  --orange: #ffa500;
+}
+body {
+  width: min(960px, 90%);
+  margin: auto;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.06rem/1.6 Roboto, "Helvetica Neue", "Segoe UI", sans-serif;
+}
+a { color: var(--link); text-underline-offset: .2em }
+a:hover { text-decoration-color: var(--orange); text-decoration-thickness: 2px }
+header, footer, nav, .summary, .feature, .dish-title, .group a {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+}
+header, footer, .dish-title { justify-content: space-between }
+header, footer { padding: 1.35rem 0; font-size: .98rem; border-bottom: 1px solid var(--line) }
+footer { margin-top: 5rem; border-top: 1px solid var(--line); border-bottom: none }
+header a, footer a, .group a, .feature { color: inherit; text-decoration: none }
+header a:hover, footer a:hover, .group a:hover, .feature:hover h2 { color: var(--link) }
+.brand { font-weight: 600 }
+main { margin-top: clamp(2rem, 6vw, 4rem); min-height: 60vh }
+h1, h2, h3 { font-weight: 600; line-height: 1.18; letter-spacing: -.025em; margin: .5em 0 }
+h1 { font-size: clamp(2rem, 5vw, 3rem) }
+h2 { font-size: 1.5rem }
+h3 { font-size: 1.15rem }
+.home, .essay { max-width: 66ch; margin: auto }
+.home { font-size: 1.2rem; padding-top: 3vw }
+.home h1::after { content: ""; display: block; width: 2rem; height: 3px; background: var(--orange); margin-top: .45em }
+.feature { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 2rem; font-size: 1.05rem }
+.feature h2 { color: var(--link); margin-top: 0 }
+.drawing { width: 8rem; flex: none; color: var(--ink) }
+.lead { max-width: 72ch }
+small, #count, footer { color: #58616d; font-size: .91rem }
+.portrait { float: right; width: 29%; margin: 0 0 1rem 1.5rem; border-radius: 50% }
+.running-photo { float: left; clear: both; width: 29%; aspect-ratio: 1; overflow: hidden; border-radius: 50%; margin: .3rem 1.5rem .75rem 0 }
+.running-photo img { display: block; width: 180%; margin: -34% 0 0 -31% }
+.feature { clear: both }
+.logo { width: 8rem; flex: none; border-radius: 50% }
+.cook-intro, .picks a { display: flex; gap: 1.5rem; align-items: center }
+.cook-intro h1 { margin: 0 0 .25em }
+.cook-intro div { max-width: 56ch }
+#favorites { margin-block: 2rem }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem }
+.picks a {
+  color: inherit; text-decoration: none;
+  padding: .5rem 0; font-size: .96rem; gap: 1rem;
+}
+.picks a:hover h3 { color: var(--link) }
+.picks h3 { margin: .2em 0; font-size: 1.25rem }
+.picks .drawing { width: 25% }
+svg.drawing { color: #9a5033; stroke-width: 4 }
+#filters { margin: 2rem 0 }
+input[type=search] {
+  display: block; width: 100%; margin-bottom: .65rem;
+  padding: .65rem; border: 1px solid #bec9d3;
+  font: inherit; border-radius: .5rem;
+}
+#count { float: right }
+summary { cursor: pointer; font-weight: 600 }
+summary::marker { color: var(--blue) }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; clear: both }
+details:not([open]) .chips { display: none }
+.chips input { position: absolute; opacity: 0 }
+.chips span, button {
+  display: block; border-radius: 2rem; padding: .35rem .85rem;
+  font: inherit; font-size: .94rem; cursor: pointer;
+  border: 1px solid currentColor; color: var(--accent); background: var(--tint);
+}
+.chips [name=course] + span { --accent: #0866aa; --tint: #eef7ff }
+.chips [name=diet] + span { --accent: #22684c; --tint: #ecfaf1 }
+.chips [name=minutes] + span { --accent: #954708; --tint: #fff6e7 }
+.chips input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px }
+.chips input:checked + span { background: var(--accent); color: white }
+.chips input:checked + span::before { content: "✓ " }
+button { color: var(--link); border: none; background: white; text-decoration: underline }
+.catalog { columns: 2 22rem; column-gap: 4rem }
+.group { break-inside: avoid; padding-bottom: 2rem }
+.group h2 { margin-top: 0 }
+.group svg.drawing { stroke-width: 4.8 }
+.group a { padding: .55rem 0; gap: .8rem }
+.group a + a { border-top: 1px solid var(--line) }
+.group a > small { margin-left: auto; white-space: nowrap }
+.vera { display: block; color: #954708; font-style: italic }
+.group .drawing { width: 4rem }
+.summary { flex-wrap: wrap; padding: 1rem 0; border-block: 1px solid var(--line); margin: 2rem 0; font-size: .97rem }
+.summary strong { display: block }
+.recipe { display: grid; gap: 6%; grid-template-columns: 35% 1fr }
+select { padding: .45rem; border: 1px solid #ced4db; border-radius: .4rem; background: white; color: inherit; font: inherit }
+.recipe section:only-child { grid-column: 1 / -1; max-width: 40rem }
+.recipe h3 { margin-top: 1.5rem }
+.recipe li { margin-bottom: .7rem }
+.recipe ol { padding-left: 1.5em }
+.recipe ol li { padding-left: .4em }
+#scale { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem }
+#batch-note { display: block; margin-top: .5rem; line-height: 1.4 }
+#ingredients ul { padding: 0; list-style: none }
+#ingredients label { display: flex; gap: .65rem; cursor: pointer }
+input[type=checkbox] { accent-color: var(--blue); width: 1.1rem; height: 1.1rem; flex: none }
+#ingredients :checked + span { text-decoration: line-through; opacity: .65 }
+.tags { word-spacing: .6em; margin-top: 3rem }
+@media (max-width: 720px) {
+  .picks { grid-template-columns: 1fr; gap: .5rem }
+  .picks a + a { border-top: 1px solid var(--line); padding-top: 1rem }
+  .logo { width: 5rem }
+  .cook-intro { gap: .8rem; align-items: start }
+  .feature { flex-wrap: nowrap }
+  .dish-title h1 { min-width: 0; overflow-wrap: anywhere; font-size: clamp(1.6rem, 7vw, 2rem) }
+  .recipe { grid-template-columns: 1fr; gap: 1rem }
+  .drawing { width: 5rem }
+  header, nav, .feature { gap: .7rem; flex-wrap: wrap }
+  .home { font-size: 1.08rem }
+  .group .drawing { width: 3.3rem }
+  .group a { gap: .5rem; font-size: 1rem }
+  .catalog { columns: 1 }
+}
+@media print {
+  header, footer, article > a, button, .drawing, .tags, #ingredients input, #scale { display: none }
+  body, #ingredients label, .summary { font: 10pt/1.35 Roboto, sans-serif; background: white; color: black; width: 100% }
+  main, .recipe { display: block; margin: 0 }
+  h1 { font-size: 24pt }
+  h2, h3 { font-size: 15pt; break-after: avoid }
+  .summary { margin: .5rem 0 }
+  .lead { font-size: inherit }
+  #ingredients ul { columns: 2 }
+  .recipe li { break-inside: avoid; margin-bottom: .25rem }
+  #ingredients :checked + span { text-decoration: none; opacity: 1 }
+}

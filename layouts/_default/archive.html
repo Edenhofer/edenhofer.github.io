@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1>Writing</h1>
+{{ range where site.RegularPages "Section" "post" }}
+<p>{{ .Date.Format "January 2006" }} / <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+{{ else }}<p>No essays yet. <a href="/cooking/">Explore the cookbook</a></p>{{ end }}
+{{ end }}

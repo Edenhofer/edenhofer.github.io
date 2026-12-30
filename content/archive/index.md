@@ -1,6 +1,5 @@
 ---
-title: "Posts Archive"
+title: Writing
 layout: archive
-type: archive
-description: archive of historical posts.
+description: Essays on science and finance.
 ---
