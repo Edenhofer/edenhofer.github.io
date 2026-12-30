@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="home">
+  <img class="portrait" src="/img/gordian.jpg" alt="Gordian in front of a chalkboard">
+  <h1>Hi, I’m Gordian.</h1>
+  {{ .Content }}
+  {{ with where site.RegularPages "Section" "post" }}
+    <h2><a href="/archive/">Writing</a></h2>
+    {{ range first 5 . }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+  {{ end }}
+  <a class="feature" href="/cooking/">
+    <img class="logo" src="/img/cookbook-siblings.jpg" alt="">
+    <div><h2>Cookbook &rarr;</h2>
+    A collection of recipes my sister and I keep coming back to.</div>
+  </a>
+</div>
+{{ end }}
