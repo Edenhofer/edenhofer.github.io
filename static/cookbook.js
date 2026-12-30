@@ -44,14 +44,14 @@ function layout(pdf, link, size) {
   paragraph(template.dataset.title, 24, true);
   y = Math.max(119, y);
   available = width;
-  const vera = link.querySelector(".vera");
+  const vera = template.content.querySelector(".vera");
   if (vera) paragraph(vera.textContent, 10, true, "#954708");
   const summary = [...template.content.children].filter(el => el.matches("span"));
   if (summary.length) paragraph(summary.map(el => el.textContent).join("    /    "), 10, true, blue);
 
   let columnTop, ingredientsEnd;
   for (const el of template.content.children) {
-    if (el.matches("span, hr")) continue;
+    if (el.matches("span, hr, .vera")) continue;
     if (el.matches("h2") && el.textContent === "Ingredients") {
       columnTop = y + 13;
       y = columnTop;

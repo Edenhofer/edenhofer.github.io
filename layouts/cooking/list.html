@@ -61,6 +61,7 @@
     {{ partial "dish.html" . }}
     <span>{{ .Title }}{{ partial "vera.html" . }}</span>
     <template data-title="{{ .Title }}">
+      {{ partial "vera.html" . }}
       {{ with .Params.servings }}<span>Yield: {{ . }}</span>{{ end }}
       {{ $params := .Params }}
       {{ range slice "prep" "cook" "rest" "bake" }}
