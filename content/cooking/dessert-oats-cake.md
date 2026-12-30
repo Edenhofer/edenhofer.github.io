@@ -1,7 +1,7 @@
 ---
 title: "Oats Cake"
 date: 2026-01-20
-course: "Sweets & Cakes"
+course: "Cakes & Loaves"
 servings: "1 cake"
 prep: "10 minutes"
 bake: "23-28 minutes at 190°C"

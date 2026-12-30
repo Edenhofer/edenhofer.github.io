@@ -1,7 +1,7 @@
 ---
 title: "Zucchini Cake"
 date: 2026-01-20
-course: "Sweets & Cakes"
+course: "Cakes & Loaves"
 servings: "1 cake"
 prep: "30 minutes"
 bake: "30 minutes with foil, then 30-40 minutes without foil at 180°C"

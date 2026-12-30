@@ -1,7 +1,7 @@
 ---
 title: "Kaiserschmarrn"
 date: 2026-05-23
-course: "Sweets & Cakes"
+course: "Desserts"
 servings: "4"
 prep: "15 minutes"
 rest: "30 minutes"

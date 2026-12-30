@@ -85,12 +85,10 @@ details:not([open]) .chips { display: none }
 .chips input:checked + span { background: var(--accent); color: white }
 .chips input:checked + span::before { content: "✓ " }
 button { color: var(--link); border: none; background: white; text-decoration: underline }
-.catalog { columns: 2 22rem; column-gap: 4rem }
-.group { break-inside: avoid; padding-bottom: 2rem }
-.group h2 { margin-top: 0 }
+.group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); column-gap: 4rem; padding-bottom: 2rem }
+.group h2 { grid-column: 1 / -1; margin-top: 0 }
 .group svg.drawing { stroke-width: 4.8 }
-.group a { padding: .55rem 0; gap: .8rem }
-.group a + a { border-top: 1px solid var(--line) }
+.group a { padding: .55rem 0; gap: .8rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
 .group a > small { margin-left: auto; white-space: nowrap }
 .vera { display: block; color: #954708; font-style: italic }
 .group .drawing { width: 4rem }
@@ -128,7 +126,6 @@ input[type=checkbox] { accent-color: var(--blue); width: 1.1rem; height: 1.1rem;
   .home { font-size: 1.08rem }
   .group .drawing { width: 3.3rem }
   .group a { gap: .5rem; font-size: 1rem }
-  .catalog { columns: 1 }
 }
 @media print {
   header, footer, article > a, button, .drawing, .tags, #ingredients input, #scale { display: none }

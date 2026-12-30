@@ -1,7 +1,7 @@
 ---
 title: "Carrot Cake"
 date: 2026-01-20
-course: "Sweets & Cakes"
+course: "Cakes & Loaves"
 servings: "1 cake"
 prep: "30 minutes"
 bake: "45 minutes at 160°C (possibly 180°C)"

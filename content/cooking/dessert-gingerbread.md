@@ -1,7 +1,7 @@
 ---
 title: "Gingerbread"
 date: 2026-01-20
-course: "Sweets & Cakes"
+course: "Christmas Baking"
 servings: "1 jar"
 bake: "12 minutes at 180°C"
 tags: ["gingerbread", "sweets", "vegan", "hazelnuts", "chocolate"]

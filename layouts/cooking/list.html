@@ -1,4 +1,15 @@
 {{ define "main" }}
+{{ $order := slice "Appetizers" "Soups" "Mains" "Sides & Sauces" "Desserts" "Cakes & Loaves" "Christmas Baking" }}
+{{ $groups := .Pages.GroupByParam "course" }}
+{{ $courses := slice }}
+{{ range $order }}
+  {{ range where $groups "Key" . }}
+    {{ $courses = $courses | append . }}
+  {{ end }}
+{{ end }}
+{{ range where $groups "Key" "not in" $order }}
+  {{ $courses = $courses | append . }}
+{{ end }}
 <div class="cook-intro">
   <img class="logo" src="/img/cookbook-siblings.jpg" alt="My sister and me at a restaurant">
   <div><h1>Our cookbook</h1>
@@ -13,7 +24,7 @@
   <details>
     <summary>Filters</summary>
     <div class="chips">
-    {{ range .Pages.GroupByParam "course" }}
+    {{ range $courses }}
       <label><input type="checkbox" name="course" value="{{ .Key }}"><span>{{ .Key }}</span></label>
     {{ end }}
     {{ range slice "Vegetarian" "Vegan" }}
@@ -41,7 +52,7 @@
   </div>
 </section>
 <div class="catalog">
-{{ range .Pages.GroupByParam "course" }}
+{{ range $courses }}
 <section class="group" data-course="{{ .Key }}">
   <h2>{{ .Key }}</h2>
   {{ range .Pages.ByTitle }}
