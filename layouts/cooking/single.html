@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{ $parts := split .RawContent "## Ingredients" }}
+{{ $body := split (index $parts 1) "## Instructions" }}
+{{ $ingredients := index $body 0 }}
+{{ $method := .RenderString (dict "display" "block") (index $body 1 | default "") }}
+<article>
+  <a href="/cooking/">&larr; {{ .Params.course }}</a>
+  <div class="dish-title"><h1>{{ .Title }}</h1>{{ partial "dish.html" . }}</div>
+  {{ partial "vera.html" . }}
+  <div class="lead">{{ with trim (index $parts 0) " \n" }}{{ . }}{{ else }}{{ if .Params.note }}<p>{{ .Description }}</p>{{ end }}{{ end }}</div>
+  <div class="summary">
+    {{ with .Params.servings }}<span>Yield <strong id="yield">{{ . }}</strong></span>{{ end }}
+    {{ range slice "prep" "cook" "rest" "bake" }}
+      {{ $name := . }}{{ with index $.Params . }}<span>{{ title $name }} <strong>{{ . }}</strong></span>{{ end }}
+    {{ end }}
+  </div>
+  <div class="recipe">
+    <section>
+      <h2>Ingredients</h2>
+      <label id="scale" hidden>Batch size
+        <select><option value="0.5">Half</option><option value="1" selected>Original</option><option value="2">Double</option><option value="3">Triple</option></select>
+      </label>
+      <small id="batch-note" hidden>Instructions still use the original amounts.</small>
+      <div id="ingredients">{{ .RenderString (dict "display" "block") $ingredients }}</div>
+    </section>
+    {{ with $method }}<section><h2>Instructions</h2>{{ $.RenderString (dict "display" "block") . }}</section>{{ end }}
+  </div>
+  <p class="tags">{{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> {{ end }}</p>
+</article>
+{{ if $method }}
+  {{ $items := slice }}
+  {{ range findRE "(?m)^- .+" $ingredients }}
+    {{ $items = $items | append (strings.TrimPrefix "- " .) }}
+  {{ end }}
+  {{ $steps := slice }}
+  {{ range findRE "(?s)<li>.*?</li>|<p>.*?</p>" (index (split (index (split (string $method) "<h2") 0) "<hr") 0) }}
+    {{ $steps = $steps | append (dict "@type" "HowToStep" "text" (. | plainify | htmlUnescape | strings.TrimSpace)) }}
+  {{ end }}
+  {{ $data := dict "@context" "https://schema.org" "@type" "Recipe" "name" .Title "description" .Description "url" .Permalink "recipeCategory" .Params.course "recipeIngredient" $items "recipeInstructions" $steps }}
+  {{ with .Params.servings }}{{ $data = merge $data (dict "recipeYield" .) }}{{ end }}
+  {{ with .Params.minutes }}{{ $data = merge $data (dict "totalTime" (printf "PT%dM" .)) }}{{ end }}
+  <script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+{{ end }}
+{{ end }}

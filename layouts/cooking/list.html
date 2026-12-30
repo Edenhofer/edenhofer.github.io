@@ -1,0 +1,56 @@
+{{ define "main" }}
+<div class="cook-intro">
+  <img class="logo" src="/img/cookbook-siblings.jpg" alt="My sister and me at a restaurant">
+  <div><h1>Our cookbook</h1>
+    My sister and I started this collection to remember which version of each dish we liked best.
+  </div>
+</div>
+<form id="filters" role="search" hidden>
+  <input type="search" name="query" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients">
+  <span id="count" role="status"></span>
+  <details>
+    <summary>Filters</summary>
+    <div class="chips">
+    {{ range .Pages.GroupByParam "course" }}
+      <label><input type="checkbox" name="course" value="{{ .Key }}"><span>{{ .Key }}</span></label>
+    {{ end }}
+    {{ range slice "Vegetarian" "Vegan" }}
+      <label><input type="checkbox" name="diet" value="{{ lower . }}"><span>{{ . }}</span></label>
+    {{ end }}
+    {{ range slice 30 45 60 90 }}
+      <label><input type="checkbox" name="minutes" value="{{ . }}"><span>≤ {{ . }} min</span></label>
+    {{ end }}
+    <button type="reset">Clear</button>
+    </div>
+  </details>
+</form>
+<section id="favorites">
+  <h2>My favorites right now</h2>
+  <div class="picks">
+    {{ range site.Params.favorites }}
+      {{ range where $.Pages "RelPermalink" (printf "/cooking/%s/" .) }}
+        <a href="{{ .RelPermalink }}">
+          {{ partial "dish.html" . }}
+          <div><small>{{ .Params.course }} · {{ .Params.minutes }} min</small>
+          <h3>{{ .Title }} &rarr;</h3>{{ .Description }}</div>
+        </a>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+<div class="catalog">
+{{ range .Pages.GroupByParam "course" }}
+<section class="group" data-course="{{ .Key }}">
+  <h2>{{ .Key }}</h2>
+  {{ range .Pages.ByTitle }}
+  <a href="{{ .RelPermalink }}" data-tags="{{ delimit .Params.tags " " }}" data-minutes="{{ .Params.minutes }}"
+     data-search="{{ .Title }} {{ .Params.course }} {{ .Plain }}">
+    {{ partial "dish.html" . }}
+    <span>{{ .Title }}{{ partial "vera.html" . }}</span>
+    <small>{{ if .Params.note }}Kitchen note{{ else if .Params.minutes }}{{ .Params.minutes }} min{{ else }}Bake {{ index (split .Params.bake " ") 0 }} min{{ end }}</small>
+  </a>
+  {{ end }}
+</section>
+{{ end }}
+</div>
+{{ end }}

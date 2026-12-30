@@ -1,0 +1,6 @@
+{{ $dish := path.Base .RelPermalink }}
+{{ if eq $dish "mushroom-risotto" }}
+  {{ partial "mushrooms.html" . }}
+{{ else }}
+  <img class="drawing" src="/dishes/{{ $dish }}.svg" alt="">
+{{ end }}

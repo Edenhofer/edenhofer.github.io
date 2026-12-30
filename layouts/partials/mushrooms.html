@@ -1,0 +1,14 @@
+<svg class="drawing" viewBox="0 0 360 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4">
+  <defs>
+    <g id="cap">
+      <path fill="var(--paper)" d="M-107 0C-96 -41 -70 -82 -10 -83S81 -66 106 -6C124 37 -124 41 -107 0Z"/>
+      <path d="M-107 4Q-17 -34 106 -2M-85 -25Q-65 -57 -42 -63M54 -53Q70 -45 81 -24M-18 -67l6 -2M-32 -63l3 -1"/>
+      {{ range seq -9 9 }}<path d="M{{ mul . 11 }} 3 Q{{ mul . 8 }} 16 {{ mul . 2 }} 18"/>{{ end }}
+      <path fill="var(--paper)" d="M-21 4C-11 66 -54 110 -22 127Q8 141 29 122C48 100 13 60 22 4Q0 14 -21 4Z"/>
+      <path d="M-10 19Q-6 48 -20 87M-4 67l-9 45M14 80l6 23"/>
+    </g>
+  </defs>
+  <use href="#cap" transform="translate(142 95) rotate(-18)"/>
+  <use href="#cap" transform="translate(261 158) rotate(24) scale(.74)"/>
+  <path d="M100 232l158 -2m-102 9h60m-80 -9l-15 -16m26 16l-6 -23m108 20l21 -16"/>
+</svg>
