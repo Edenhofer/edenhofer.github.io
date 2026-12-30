@@ -1,28 +1,24 @@
 ---
 title: "Israeli Shakshuka"
 date: 2026-01-07
-tags: ["shakshuka", "vegetarian", "middle-eastern"]
+course: "Mains"
+servings: "3"
+prep: "15 minutes"
+cook: "45 minutes"
+minutes: 60
+tags: ["shakshuka", "vegetarian", "middle-eastern", "eggs", "tomatoes"]
 description: "By far my favorite Israeli dish. Delicious and comforting Israeli shakshuka."
 URL: "/cooking/israeli-shakshuka"
 ---
 
 By far my favorite Israeli dish. Delicious and comforting Israeli shakshuka.
 
-## Servings
-3
-
-## Prep Time
-15 minutes
-
-## Cook Time
-45 minutes
-
 ## Ingredients
 
 - Olive oil for cooking
 - 2 tbsp Harissa
 - 1 tsp ground cumin
-- 2 tbsp (heaped) tomato paste
+- 2 tbsp (heaped) tomato paste; look for tomatoes rich in acidity
 - 4 cloves of garlic
 - 0.75 tsp Salt
 - 300g Bell peppers, diced
@@ -42,4 +38,4 @@ By far my favorite Israeli dish. Delicious and comforting Israeli shakshuka.
 
 ## Serving Suggestions
 
-Serve with Naan bread.
+Serve with [naan bread](/cooking/naan-bread/).

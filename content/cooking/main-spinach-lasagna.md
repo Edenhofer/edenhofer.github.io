@@ -1,19 +1,15 @@
 ---
 title: "Spinach Lasagna"
 date: 2026-01-20
-tags: ["lasagna", "vegetarian", "spinach"]
+course: "Mains"
+servings: "4"
+prep: "60 minutes"
+bake: "35 minutes at 200°C top/bottom heat"
+minutes: 95
+tags: ["lasagna", "vegetarian", "spinach", "pasta", "feta"]
 description: "Spinach lasagna - love it!"
 URL: "/cooking/spinach-lasagna"
 ---
-
-## Servings
-4
-
-## Prep Time
-60 minutes
-
-## Bake Time
-35 minutes at 200°C top/bottom heat
 
 ## Ingredients
 
@@ -58,4 +54,4 @@ URL: "/cooking/spinach-lasagna"
 
 ### Assembly
 
-1. Alternately layer sauce, lasagna sheets, spinach and feta on top of each other. Start with sauce and end with sauce.
+Layer the béchamel, lasagna sheets, spinach and feta, starting and ending with béchamel. Scatter the mozzarella over the top and bake for 35 minutes at 200°C.

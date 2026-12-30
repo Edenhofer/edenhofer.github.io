@@ -1,21 +1,17 @@
 ---
 title: "Naan Bread"
 date: 2026-01-20
-tags: ["bread", "indian", "vegetarian"]
+course: "Sides & Sauces"
+servings: "10 breads"
+prep: "30 minutes"
+rest: "60 minutes"
+minutes: 90
+tags: ["bread", "indian", "vegan", "flatbread", "garlic"]
 description: "Naan is an Indian flatbread and is the perfect side dish for Indian dishes alongside rice. There are countless ways to prepare Naan bread - recipes with and without yogurt, with and without yeast. This one I find very delicious."
 URL: "/cooking/naan-bread"
 ---
 
 Naan is an Indian flatbread and is the perfect side dish for Indian dishes alongside rice. There are countless ways to prepare Naan bread - recipes with and without yogurt, with and without yeast. This one I find very delicious.
-
-## Servings
-10 breads
-
-## Prep Time
-30 minutes
-
-## Rest Time
-60 minutes
 
 ## Ingredients
 

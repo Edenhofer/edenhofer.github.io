@@ -1,15 +1,14 @@
 ---
 title: "Bear's Paws"
 date: 2026-01-20
-tags: ["cookies", "sweets", "chocolate"]
+course: "Sweets & Cakes"
+bake: "10 minutes at 180°C"
+tags: ["cookies", "sweets", "chocolate", "vegetarian", "marzipan"]
 description: "For all chocolate and nougat lovers, Mamaçita Edenhofer bakes bear's paws in the Christmas bakery."
 URL: "/cooking/bears-paws"
 ---
 
 For all chocolate and nougat lovers, Mamaçita Edenhofer bakes bear's paws in the Christmas bakery.
-
-## Bake Time
-10 minutes at 180°C
 
 ## Ingredients
 

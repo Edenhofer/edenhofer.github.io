@@ -1,21 +1,18 @@
 ---
 title: "Homemade Pasta"
 date: 2026-01-20
-tags: ["pasta", "vegetarian"]
+course: "Sides & Sauces"
+servings: "4"
+prep: "20 minutes"
+cook: "3 minutes"
+rest: "30 minutes"
+minutes: 53
+tags: ["pasta", "vegetarian", "eggs"]
 description: "If you are the happy owner of a pasta machine, you should definitely make your own pasta. It's easier than you think."
 URL: "/cooking/homemade-pasta"
 ---
 
 If you are the happy owner of a pasta machine, you should definitely make your own pasta. It's easier than you think.
-
-## Servings
-4
-
-## Prep Time
-20 minutes
-
-## Cook Time
-3 minutes
 
 ## Ingredients
 
@@ -32,4 +29,4 @@ If you are the happy owner of a pasta machine, you should definitely make your o
 
 ## Serving Suggestions
 
-Pairs perfectly with homemade Pesto.
+Pairs perfectly with [homemade pesto](/cooking/basil-pesto/).

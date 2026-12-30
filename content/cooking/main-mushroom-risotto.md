@@ -1,23 +1,21 @@
 ---
 title: "Mushroom Risotto"
 date: 2026-01-20
-tags: ["risotto", "vegetarian", "mushroom"]
+course: "Mains"
+servings: "3"
+prep: "45 minutes"
+minutes: 45
+tags: ["risotto", "vegetarian", "mushroom", "rice", "italian"]
 description: "Risotto is a great basic recipe and can be varied in many ways with mushrooms, beets or pumpkin."
 URL: "/cooking/mushroom-risotto"
 ---
 
 Risotto is a great basic recipe and can be varied in many ways with mushrooms, beets or pumpkin.
 
-## Servings
-3
-
-## Prep Time
-45 minutes
-
 ## Ingredients
 
 - 300g Risotto rice
-- 400g Mushrooms (e.g. button mushrooms, porcini, oyster mushrooms, oyster mushrooms, shiitake)
+- 400g Mushrooms (e.g. button mushrooms, porcini, oyster mushrooms, shiitake)
 - 50g Butter
 - 100g Parmesan
 - 1 liter Vegetable broth

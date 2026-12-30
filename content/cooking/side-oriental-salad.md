@@ -1,18 +1,16 @@
 ---
 title: "Oriental Salad"
 date: 2026-01-20
-tags: ["salad", "vegetarian", "side-dish"]
+course: "Sides & Sauces"
+servings: "4"
+prep: "15 minutes"
+minutes: 15
+tags: ["salad", "side-dish", "vegan", "tomatoes", "cucumber"]
 description: "This salad is excellent as a side dish."
 URL: "/cooking/oriental-salad"
 ---
 
 This salad is excellent as a side dish.
-
-## Servings
-4
-
-## Prep Time
-15 minutes
 
 ## Ingredients
 

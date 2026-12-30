@@ -1,19 +1,15 @@
 ---
 title: "Carrot Cake"
 date: 2026-01-20
-tags: ["cake", "sweets", "vegetarian"]
+course: "Sweets & Cakes"
+servings: "1 cake"
+prep: "30 minutes"
+bake: "45 minutes at 160°C (possibly 180°C)"
+minutes: 75
+tags: ["cake", "sweets", "vegetarian", "carrot", "pecans"]
 description: "A delicious carrot cake recipe."
 URL: "/cooking/carrot-cake"
 ---
-
-## Servings
-1 cake
-
-## Prep Time
-30 minutes
-
-## Bake Time
-45 minutes at 160°C (possibly 180°C)
 
 ## Ingredients
 
@@ -47,10 +43,3 @@ URL: "/cooking/carrot-cake"
 7. Pour batter into a greased cake pan.
 
 8. Bake at 160°C for 30-45 minutes until a toothpick inserted in the center comes out clean.
-
-9. Cool before serving.
-
-## Notes
-
-- Baking temperature and time may vary depending on your oven
-- Original recipe credited to Tandy Lexi

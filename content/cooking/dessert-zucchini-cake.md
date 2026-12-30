@@ -1,21 +1,17 @@
 ---
 title: "Zucchini Cake"
 date: 2026-01-20
-tags: ["cake", "sweets", "vegetarian"]
+course: "Sweets & Cakes"
+servings: "1 cake"
+prep: "30 minutes"
+bake: "30 minutes with foil, then 30-40 minutes without foil at 180°C"
+minutes: 100
+tags: ["cake", "sweets", "vegetarian", "zucchini", "walnuts"]
 description: "A delicious zucchini cake recipe from Smitten Kitchen. Moist and flavorful with warm spices."
 URL: "/cooking/zucchini-cake"
 ---
 
 A delicious zucchini cake recipe from Smitten Kitchen. Moist and flavorful with warm spices.
-
-## Servings
-1 cake
-
-## Prep Time
-30 minutes
-
-## Bake Time
-30 minutes with foil, then 30-40 minutes without foil at 180°C
 
 ## Ingredients
 
@@ -43,7 +39,7 @@ A delicious zucchini cake recipe from Smitten Kitchen. Moist and flavorful with 
 
 4. Add oil/margarine, vanilla and yogurt to the egg mixture.
 
-5. Stir in the grated zucchini.
+5. Stir in the grated zucchini (do not wring the zucchini, it should be wet!).
 
 6. Fold in the chopped walnuts.
 
@@ -54,11 +50,3 @@ A delicious zucchini cake recipe from Smitten Kitchen. Moist and flavorful with 
 9. Cover with aluminum foil and bake for 30 minutes.
 
 10. Remove foil and bake for another 30-40 minutes until a toothpick comes out clean.
-
-11. Cool completely before serving.
-
-## Notes
-
-- Original recipe from Smitten Kitchen
-- Zucchini should not be wrung out to keep the cake moist
-- You can adjust the flour type and sugar ratios to your preference

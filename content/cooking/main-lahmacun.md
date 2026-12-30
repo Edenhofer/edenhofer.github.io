@@ -1,24 +1,18 @@
 ---
 title: "Lahmacun"
 date: 2026-01-20
-tags: ["pizza", "turkish", "vegetarian"]
+course: "Mains"
+servings: "10"
+prep: "30 minutes"
+rest: "60 minutes"
+bake: "10 minutes at 200°C"
+minutes: 100
+tags: ["pizza", "turkish", "vegan", "flatbread"]
 description: "Lahmacun is the Turkish version of pizza. This here is a vegetarian/vegan version."
 URL: "/cooking/lahmacun"
 ---
 
 Lahmacun is the Turkish version of pizza. This here is a vegetarian/vegan version.
-
-## Servings
-10
-
-## Prep Time
-30 minutes
-
-## Rest Time
-60 minutes
-
-## Bake Time
-10 minutes at 200°C
 
 ## Ingredients
 
@@ -58,4 +52,4 @@ Lahmacun is the Turkish version of pizza. This here is a vegetarian/vegan versio
 
 ## Serving Suggestions
 
-Pairs well with Oriental Salad.
+Pairs well with [Oriental Salad](/cooking/oriental-salad/).

@@ -1,18 +1,16 @@
 ---
 title: "Pumpkin Soup"
 date: 2026-01-20
-tags: ["soup", "vegetarian", "autumn", "pumpkin"]
+course: "Soups"
+servings: "4"
+prep: "40 minutes"
+minutes: 40
+tags: ["soup", "autumn", "pumpkin", "vegan", "ginger"]
 description: "Fall for me is associated with Hokkaido pumpkins, which in turn are inseparably linked with lasagna and soup."
 URL: "/cooking/pumpkin-soup"
 ---
 
 Fall for me is associated with Hokkaido pumpkins, which in turn are inseparably linked with lasagna and soup.
-
-## Servings
-4
-
-## Prep Time
-40 minutes
 
 ## Ingredients
 

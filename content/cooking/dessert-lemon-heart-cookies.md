@@ -1,15 +1,14 @@
 ---
 title: "Lemon Heart Cookies"
 date: 2026-01-20
-tags: ["cookies", "sweets", "lemon"]
+course: "Sweets & Cakes"
+bake: "12 minutes at 180°C"
+tags: ["cookies", "sweets", "lemon", "vegetarian", "almonds"]
 description: "In the Christmas bakery, Mamaçita Edenhofer bakes wonderfully delicious lemon heart cookies."
 URL: "/cooking/lemon-heart-cookies"
 ---
 
 In the Christmas bakery, Mamaçita Edenhofer bakes wonderfully delicious lemon heart cookies.
-
-## Bake Time
-12 minutes at 180°C
 
 ## Ingredients
 

@@ -1,18 +1,17 @@
 ---
 title: "Pancakes"
 date: 2026-01-20
-tags: ["pancakes", "breakfast", "vegetarian"]
+course: "Breakfast"
+servings: "2 to 3 people"
+prep: "20 minutes"
+minutes: 20
+tags: ["pancakes", "breakfast", "vegetarian", "maple-syrup"]
+vera_only: true
 description: "The perfect weekend breakfast. I personally like them best with butter, a pinch of salt and a splash of maple syrup. It sounds strange at first, but tastes excellent."
 URL: "/cooking/pancakes"
 ---
 
-The perfect weekend breakfast. I personally like them best with butter, a pinch of salt and a splash of maple syrup. It sounds strange at first, but tastes excellent.
-
-## Servings
-2 to 3 people
-
-## Prep Time
-20 minutes
+The perfect weekend breakfast. I, Vera, personally like them best with butter, a pinch of salt and a splash of maple syrup. It sounds strange at first, but tastes excellent.
 
 ## Ingredients
 

@@ -1,18 +1,15 @@
 ---
 title: "Gingerbread"
 date: 2026-01-20
-tags: ["gingerbread", "sweets", "vegan"]
+course: "Sweets & Cakes"
+servings: "1 jar"
+bake: "12 minutes at 180°C"
+tags: ["gingerbread", "sweets", "vegan", "hazelnuts", "chocolate"]
 description: "This is an incredibly delicious recipe for vegan gingerbread."
 URL: "/cooking/gingerbread"
 ---
 
 This is an incredibly delicious recipe for vegan gingerbread.
-
-## Servings
-1 jar
-
-## Bake Time
-12 minutes at 180°C
 
 ## Ingredients
 

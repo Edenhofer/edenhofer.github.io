@@ -1,21 +1,17 @@
 ---
 title: "Dal Makhani"
 date: 2026-01-20
-tags: ["curry", "indian", "vegetarian", "lentils"]
+course: "Mains"
+servings: "4"
+prep: "20 minutes"
+cook: "3 hours"
+minutes: 200
+tags: ["curry", "indian", "vegetarian", "lentils", "tomatoes"]
 description: "Dal Makhani is probably my favorite recipe from Indian cuisine. This dish is basically very simple in preparation, but requires some time and patience. But it's definitely worth it."
 URL: "/cooking/dal-makhani"
 ---
 
 Dal Makhani is probably my favorite recipe from Indian cuisine. This dish is basically very simple in preparation, but requires some time and patience. But it's definitely worth it. For those new to Indian cooking, this is a great recipe since it doesn't require any unusual spices that you need to buy separately. If you have a sufficiently large pot, I recommend making double the amount and simply freezing the leftovers. This way the effort is even more worthwhile.
-
-## Servings
-4
-
-## Prep Time
-20 minutes
-
-## Cook Time
-3 hours
 
 ## Ingredients
 
@@ -48,4 +44,4 @@ Dal Makhani is probably my favorite recipe from Indian cuisine. This dish is bas
 
 ## Serving Suggestions
 
-Serve with Naan bread.
+Serve with [naan bread](/cooking/naan-bread/).

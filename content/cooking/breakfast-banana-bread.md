@@ -1,18 +1,18 @@
 ---
 title: "Banana Bread"
 date: 2026-01-20
-tags: ["bread", "breakfast", "vegetarian"]
-description: "This cookbook contains two variations of banana breads. This one is the healthier, less sweet version. My brothers prefer it sweeter. The more cake-like banana cake can be found at the end of the cookbook."
+course: "Breakfast"
+servings: "1 loaf"
+prep: "20 minutes"
+bake: "60 minutes"
+minutes: 80
+tags: ["bread", "breakfast", "vegetarian", "banana", "oats"]
+vera_only: true
+description: "I like my banana bread a little less sweet. My brothers prefer it sweeter."
 URL: "/cooking/banana-bread"
 ---
 
-This cookbook contains two variations of banana breads. This one is the healthier, less sweet version. My brothers prefer it sweeter. The more cake-like banana cake can be found at the end of the cookbook.
-
-## Prep Time
-20 minutes
-
-## Bake Time
-60 minutes
+I, Vera, like my banana bread a little less sweet. My brothers prefer it sweeter.
 
 ## Ingredients
 
@@ -38,5 +38,3 @@ This cookbook contains two variations of banana breads. This one is the healthie
 4. Cut the remaining banana in half lengthwise and place on the batter. Finally, sprinkle with oats.
 
 5. Bake banana bread in the oven for about 60 minutes until a knife comes out clean.
-
-6. Let banana bread cool and then enjoy.
