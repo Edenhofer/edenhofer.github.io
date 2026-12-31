@@ -4,6 +4,18 @@ const blue = "#076abb";
 const ink = "#20252b";
 const margin = 42;
 
+// PDF Helvetica lacks some letters, such as the Czech caron in Vánočka.
+function drawTitle(pdf, title, width, baseline) {
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(width * 4);
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  ctx.font = "bold 96px sans-serif";
+  ctx.fillStyle = ink;
+  ctx.fillText(title, 0, 96, canvas.width);
+  pdf.addImage(canvas, "PNG", margin, baseline - 24, width, 32);
+}
+
 // Reuse the index illustrations, including the inline mushroom SVG.
 async function illustration(link) {
   let image = link.querySelector(".drawing");
@@ -41,7 +53,11 @@ function layout(pdf, link, size) {
   paragraph(link.closest(".group").dataset.course.toUpperCase(), 10, true, blue);
   y += 12;
   available -= 95;
-  paragraph(template.dataset.title, 24, true);
+  if (/[^\x00-\xff’–—]/u.test(template.dataset.title)) {
+    lines.push({ title: template.dataset.title, width: available, y });
+  } else {
+    paragraph(template.dataset.title, 24, true);
+  }
   y = Math.max(119, y);
   available = width;
   const vera = template.content.querySelector(".vera");
@@ -90,7 +106,11 @@ export async function saveCookbook() {
     let lines;
     for (let size = 12; size >= 9 && !lines; size -= .25) lines = layout(pdf, link, size);
     if (!lines) throw new Error("Recipe exceeds one page: " + link.href);
-    for (const { line, x, y, fontSize, bold, color, url } of lines) {
+    for (const { line, x, y, fontSize, bold, color, url, title, width } of lines) {
+      if (title) {
+        drawTitle(pdf, title, width, y);
+        continue;
+      }
       pdf.setFont("helvetica", bold ? "bold" : "normal").setFontSize(fontSize).setTextColor(color);
       if (url) pdf.textWithLink(line, x, y, { url });
       else pdf.text(line, x, y);
